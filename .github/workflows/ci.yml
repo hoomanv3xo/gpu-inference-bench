@@ -1,0 +1,33 @@
+# GitHub's free runners have no GPU, so CI can't run the benchmarks.
+# What it does check on every push:
+#   1. python: the Python code passes the linter (ruff) and the unit tests,
+#      which cover everything that doesn't need a GPU.
+#   2. cuda-build: the CUDA program compiles, inside NVIDIA's official CUDA
+#      image. Compiling needs no GPU; running does.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest -q
+
+  cuda-build:
+    runs-on: ubuntu-latest
+    container: nvidia/cuda:12.8.1-devel-ubuntu24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: apt-get update && apt-get install -y --no-install-recommends make
+      - run: make -C cuda
+      - run: ./cuda/matmul --help

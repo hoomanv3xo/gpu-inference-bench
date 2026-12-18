@@ -1,0 +1,15 @@
+timestamp_utc,backend,model,dtype,gpu,batch_size,input_tokens_mean,output_tokens_per_request,repeats,latency_s_median,latency_s_min,throughput_tok_s,per_request_tok_s,library_versions
+2026-12-18T20:38:01Z,vllm,Qwen/Qwen2.5-0.5B-Instruct,float16,Tesla T4,1,128,128.0,3,0.7235,0.7226,176.9,176.9,vllm=0.35.0;torch=2.14.0+cu130
+2026-12-18T20:38:04Z,vllm,Qwen/Qwen2.5-0.5B-Instruct,float16,Tesla T4,2,128,128.0,3,0.7251,0.7232,353.0,176.5,vllm=0.35.0;torch=2.14.0+cu130
+2026-12-18T20:38:07Z,vllm,Qwen/Qwen2.5-0.5B-Instruct,float16,Tesla T4,4,128,128.0,3,0.757,0.7556,676.3,169.1,vllm=0.35.0;torch=2.14.0+cu130
+2026-12-18T20:38:11Z,vllm,Qwen/Qwen2.5-0.5B-Instruct,float16,Tesla T4,8,128,128.0,3,0.8588,0.8576,1192.4,149.0,vllm=0.35.0;torch=2.14.0+cu130
+2026-12-18T20:38:15Z,vllm,Qwen/Qwen2.5-0.5B-Instruct,float16,Tesla T4,16,128,128.0,3,1.0618,1.0585,1928.9,120.6,vllm=0.35.0;torch=2.14.0+cu130
+2026-12-18T20:38:21Z,vllm,Qwen/Qwen2.5-0.5B-Instruct,float16,Tesla T4,32,128,128.0,3,1.4088,1.3987,2907.4,90.9,vllm=0.35.0;torch=2.14.0+cu130
+2026-12-18T20:38:29Z,vllm,Qwen/Qwen2.5-0.5B-Instruct,float16,Tesla T4,64,128,128.0,3,2.0328,2.0208,4030.0,63.0,vllm=0.35.0;torch=2.14.0+cu130
+2026-12-18T20:41:53Z,hf,Qwen/Qwen2.5-0.5B-Instruct,float16,Tesla T4,1,128.0,128.0,3,3.5009,3.2278,36.6,36.6,transformers=5.24.1;torch=2.14.0+cu130
+2026-12-18T20:42:06Z,hf,Qwen/Qwen2.5-0.5B-Instruct,float16,Tesla T4,2,128.0,128.0,3,3.304,3.2382,77.5,38.7,transformers=5.24.1;torch=2.14.0+cu130
+2026-12-18T20:42:21Z,hf,Qwen/Qwen2.5-0.5B-Instruct,float16,Tesla T4,4,128.0,128.0,3,3.322,3.295,154.1,38.5,transformers=5.24.1;torch=2.14.0+cu130
+2026-12-18T20:42:35Z,hf,Qwen/Qwen2.5-0.5B-Instruct,float16,Tesla T4,8,128.0,128.0,3,3.3544,3.34,305.3,38.2,transformers=5.24.1;torch=2.14.0+cu130
+2026-12-18T20:42:50Z,hf,Qwen/Qwen2.5-0.5B-Instruct,float16,Tesla T4,16,128.0,128.0,3,3.5527,3.528,576.5,36.0,transformers=5.24.1;torch=2.14.0+cu130
+2026-12-18T20:43:06Z,hf,Qwen/Qwen2.5-0.5B-Instruct,float16,Tesla T4,32,128.0,128.0,3,4.005,3.7606,1022.7,32.0,transformers=5.24.1;torch=2.14.0+cu130
+2026-12-18T20:43:23Z,hf,Qwen/Qwen2.5-0.5B-Instruct,float16,Tesla T4,64,128.0,128.0,3,4.3711,4.2123,1874.1,29.3,transformers=5.24.1;torch=2.14.0+cu130

@@ -1,0 +1,21 @@
+gpu,kernel,n,block,time_ms,gflops,max_abs_err,checked_against,passed
+"Tesla T4",naive,256,16,0.124189,270.189,1.23978e-05,cpu,true
+"Tesla T4",tiled,256,16,0.0843808,397.655,1.23978e-05,cpu,true
+"Tesla T4",tiled,256,32,0.0844576,397.293,1.23978e-05,cpu,true
+"Tesla T4",cublas,256,0,0.0397248,844.672,3.8147e-06,cpu,true
+"Tesla T4",naive,512,16,1.04668,256.463,3.43323e-05,cpu,true
+"Tesla T4",tiled,512,16,0.676045,397.068,3.43323e-05,cpu,true
+"Tesla T4",tiled,512,32,0.643894,416.894,3.43323e-05,cpu,true
+"Tesla T4",cublas,512,0,0.12024,2232.5,3.43323e-05,cpu,true
+"Tesla T4",naive,1024,16,9.03525,237.678,6.86646e-05,cpu,true
+"Tesla T4",tiled,1024,16,5.51778,389.194,6.86646e-05,cpu,true
+"Tesla T4",tiled,1024,32,5.05856,424.524,6.86646e-05,cpu,true
+"Tesla T4",cublas,1024,0,0.789181,2721.16,1.90735e-05,cpu,true
+"Tesla T4",naive,2048,16,39.1789,438.498,0.000148773,cublas,true
+"Tesla T4",tiled,2048,16,25.4581,674.83,0.000148773,cublas,true
+"Tesla T4",tiled,2048,32,19.1205,898.503,0.000148773,cublas,true
+"Tesla T4",cublas,2048,0,2.51168,6840,0,self,true
+"Tesla T4",naive,4096,16,318.821,431.086,0,cublas,true
+"Tesla T4",tiled,4096,16,204.491,672.104,0,cublas,true
+"Tesla T4",tiled,4096,32,153.589,894.848,0,cublas,true
+"Tesla T4",cublas,4096,0,35.6698,3853.09,0,self,true

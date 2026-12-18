@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+cuda/matmul
+# Your own results are worth committing; delete these two lines if you
+# prefer to keep the CSVs and charts in Git:
+# results/*.csv
+# results/*.png
+.ruff_cache/
+.pytest_cache/

@@ -1,0 +1,8 @@
+# Installed on the GPU machine. vLLM itself is installed by
+# scripts/install_vllm_colab.sh (or the Dockerfile), because the right vLLM
+# version depends on the GPU driver. vLLM brings PyTorch and Transformers.
+transformers>=4.56
+packaging
+pandas
+matplotlib
+tabulate

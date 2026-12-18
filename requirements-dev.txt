@@ -1,0 +1,7 @@
+# For tests and linting on any computer (no GPU needed).
+pytest
+ruff
+numpy
+pandas
+matplotlib
+tabulate
