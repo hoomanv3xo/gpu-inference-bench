@@ -93,9 +93,17 @@ Charts: `results/matmul_gflops.png`, `results/llm_throughput.png`, `results/llm_
 
 ### What I learned
 
-_Write 3 to 5 sentences after you have numbers: how much faster tiled was than naive and why, how close it got to cuBLAS, at which batch size throughput stopped growing, and where vLLM pulled ahead of Transformers._
+-Tiling the matrix multiplication using shared memory nearly doubled performance, increasing throughput from 431 to 895 GFLOP/s at 4096×4096. This improvement came from reusing data within each tile, reducing repeated accesses to slower global memory.
 
----
+-Even my best kernel achieved only around 13% of cuBLAS performance at 2048×2048 (899 vs. 6,840 GFLOP/s), highlighting the level of optimization required to match a highly tuned production library.
+
+-Transformers maintained nearly constant execution times of 3.3–3.5 seconds per batch as batch size increased from 1 to 16. This suggests that memory access was a major bottleneck and that increasing the batch size added very little overhead.
+
+-vLLM outperformed Transformers at every tested batch size, achieving 4.8× higher throughput at batch size 1 (177 vs. 37 tokens/s) and 2.2× at batch size 64 (4,030 vs. 1,874 tokens/s). Its performance advantage was therefore most significant at smaller batch sizes.
+
+-Throughput continued to increase at batch size 64 for both frameworks, indicating that the T4 GPU had not yet reached its maximum capacity. Further testing with larger batches and measuring time to first token using vLLM's serving benchmark would be useful next steps.
+
+
 
 ## How to run it on Google Colab (free, no GPU of your own needed)
 
